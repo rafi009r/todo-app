@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List | MR RAFI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:start center;padding:30px 16px;background:radial-gradient(circle at 15% 12%,#0b3b4a 0,transparent 42%),radial-gradient(circle at 85% 85%,#0a3d33 0,transparent 40%),#051318;color:#effcff;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.app{width:100%;max-width:520px;background:#0b1f27;border:1px solid rgba(110,220,230,.2);border-radius:22px;padding:24px;box-shadow:0 10px 40px rgba(0,200,200,.08)}
+h1{margin:0 0 6px;text-align:center;font-size:28px}
+.sub{text-align:center;color:#8fb5bd;margin:0 0 20px;font-size:14px}
+.add{display:flex;gap:10px;margin-bottom:16px}
+.add input{flex:1;padding:13px 15px;border-radius:14px;border:1px solid rgba(110,220,230,.25);background:#08171d;color:#effcff;font-size:16px;min-width:0}
+.add input:focus{outline:2px solid #14b8a6}
+.add button{padding:0 20px;border:0;border-radius:14px;background:linear-gradient(110deg,#0ea5e9,#10b981);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.filters{display:flex;gap:8px;margin-bottom:14px}
+.filters button{flex:1;padding:9px;border-radius:12px;border:1px solid rgba(110,220,230,.25);background:transparent;color:#8fb5bd;font-weight:700;cursor:pointer}
+.filters button.active{background:linear-gradient(110deg,#0ea5e9,#10b981);color:#fff;border-color:transparent}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#08171d;border:1px solid rgba(110,220,230,.14);border-radius:14px}
+li input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:#10b981}
+li span{flex:1;word-break:break-word}
+li.done span{text-decoration:line-through;color:#5f7f87}
+li .del{border:0;background:#2a1a1e;color:#ff7b7b;border-radius:10px;padding:7px 11px;font-weight:900;cursor:pointer}
+.empty{text-align:center;color:#5f7f87;padding:20px 0}
+.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#8fb5bd;font-size:14px}
+.footer button{border:0;background:none;color:#ff7b7b;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>📝 To-Do List</h1>
+  <p class="sub">আজকের কাজগুলো গুছিয়ে রাখুন</p>
+
+  <form class="add" id="addForm">
+    <input type="text" id="taskInput" placeholder="নতুন কাজ লিখুন..." maxlength="100" autocomplete="off">
+    <button type="submit">যোগ</button>
+  </form>
+
+  <div class="filters">
+    <button data-filter="all" class="active">সব</button>
+    <button data-filter="active">বাকি</button>
+    <button data-filter="done">সম্পন্ন</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <div class="footer">
+    <span id="count">০টি কাজ বাকি</span>
+    <button id="clearDone" type="button">সম্পন্নগুলো মুছুন</button>
+  </div>
+</div>
+
+<script>
+let tasks = [];
+try { tasks = JSON.parse(localStorage.getItem('rafiTasks')) || []; } catch (e) { tasks = []; }
+let filter = 'all';
+
+const form = document.getElementById('addForm');
+const input = document.getElementById('taskInput');
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const clearBtn = document.getElementById('clearDone');
+const filterBtns = document.querySelectorAll('.filters button');
+
+function save() {
+  try { localStorage.setItem('rafiTasks', JSON.stringify(tasks)); } catch (e) {}
+}
+
+function render() {
+  list.innerHTML = '';
+  const shown = tasks.filter(t =>
+    filter === 'all' ? true : filter === 'done' ? t.done : !t.done
+  );
+
+  if (shown.length === 0) {
+    const p = document.createElement('div');
+    p.className = 'empty';
+    p.textContent = 'কোনো কাজ নেই';
+    list.appendChild(p);
+  }
+
+  shown.forEach(t => {
+    const li = document.createElement('li');
+    if (t.done) li.classList.add('done');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = t.done;
+    cb.addEventListener('change', () => { t.done = cb.checked; save(); render(); });
+
+    const span = document.createElement('span');
+    span.textContent = t.text;
+
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.textContent = '✕';
+    del.addEventListener('click', () => {
+      tasks = tasks.filter(x => x.id !== t.id);
+      save(); render();
+    });
+
+    li.append(cb, span, del);
+    list.appendChild(li);
+  });
+
+  const left = tasks.filter(t => !t.done).length;
+  count.textContent = left.toLocaleString('bn-BD') + 'টি কাজ বাকি';
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  tasks.push({ id: Date.now(), text: text, done: false });
+  input.value = '';
+  save(); render();
+});
+
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  filter = btn.dataset.filter;
+  filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+  render();
+}));
+
+clearBtn.addEventListener('click', () => {
+  tasks = tasks.filter(t => !t.done);
+  save(); render();
+});
+
+render();
+</script>
+</body>
+</html>
