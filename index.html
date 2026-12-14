@@ -6,25 +6,26 @@
 <title>To-Do List | MR RAFI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:start center;padding:30px 16px;background:radial-gradient(circle at 15% 12%,#0b3b4a 0,transparent 42%),radial-gradient(circle at 85% 85%,#0a3d33 0,transparent 40%),#051318;color:#effcff;font-family:Arial,"Noto Sans Bengali",sans-serif}
-.app{width:100%;max-width:520px;background:#0b1f27;border:1px solid rgba(110,220,230,.2);border-radius:22px;padding:24px;box-shadow:0 10px 40px rgba(0,200,200,.08)}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;min-height:100vh;padding:30px 16px;background:radial-gradient(circle at 15% 12%,#0b3b4a 0,transparent 42%),radial-gradient(circle at 85% 85%,#0a3d33 0,transparent 40%),#051318;color:#effcff;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.app{width:100%;max-width:520px;margin:0 auto;background:#0b1f27;border:1px solid rgba(110,220,230,.2);border-radius:22px;padding:24px;box-shadow:0 10px 40px rgba(0,200,200,.08)}
 h1{margin:0 0 6px;text-align:center;font-size:28px}
 .sub{text-align:center;color:#8fb5bd;margin:0 0 20px;font-size:14px}
 .add{display:flex;gap:10px;margin-bottom:16px}
 .add input{flex:1;padding:13px 15px;border-radius:14px;border:1px solid rgba(110,220,230,.25);background:#08171d;color:#effcff;font-size:16px;min-width:0}
 .add input:focus{outline:2px solid #14b8a6}
-.add button{padding:0 20px;border:0;border-radius:14px;background:linear-gradient(110deg,#0ea5e9,#10b981);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.add button{padding:0 20px;border:0;border-radius:14px;background:linear-gradient(110deg,#0ea5e9,#10b981);color:#fff;font-weight:900;font-size:16px;cursor:pointer;flex-shrink:0}
 .filters{display:flex;gap:8px;margin-bottom:14px}
-.filters button{flex:1;padding:9px;border-radius:12px;border:1px solid rgba(110,220,230,.25);background:transparent;color:#8fb5bd;font-weight:700;cursor:pointer}
+.filters button{flex:1;min-width:0;padding:9px;border-radius:12px;border:1px solid rgba(110,220,230,.25);background:transparent;color:#8fb5bd;font-weight:700;cursor:pointer}
 .filters button.active{background:linear-gradient(110deg,#0ea5e9,#10b981);color:#fff;border-color:transparent}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#08171d;border:1px solid rgba(110,220,230,.14);border-radius:14px}
-li input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:#10b981}
-li span{flex:1;word-break:break-word}
+li input[type=checkbox]{width:20px;height:20px;cursor:pointer;accent-color:#10b981;flex-shrink:0}
+li span{flex:1;min-width:0;word-break:break-word}
 li.done span{text-decoration:line-through;color:#5f7f87}
-li .del{border:0;background:#2a1a1e;color:#ff7b7b;border-radius:10px;padding:7px 11px;font-weight:900;cursor:pointer}
+li .del{border:0;background:#2a1a1e;color:#ff7b7b;border-radius:10px;padding:7px 11px;font-weight:900;cursor:pointer;flex-shrink:0}
 .empty{text-align:center;color:#5f7f87;padding:20px 0}
-.footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#8fb5bd;font-size:14px}
+.footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;color:#8fb5bd;font-size:14px}
 .footer button{border:0;background:none;color:#ff7b7b;font-weight:700;cursor:pointer}
 </style>
 </head>
